@@ -33,9 +33,9 @@ becomes a buffered note that dreaming files into memory.
 `PerUserSchedulesMiddleware` (`middleware/per_user_schedules.py`) runs before the model on a
 person's DM and makes sure they have exactly one hourly heartbeat and one nightly dreaming
 schedule, owned by them. It creates them just in time because they must run as that person,
-whose identity is only available on their own request. Existing schedules are left as they are,
-including paused ones, and duplicates from concurrent DMs are removed. `heartbeat.py` and
-`dreaming.py` hold each schedule's prompt and timing; `agent.py` lists them.
+whose identity is only available on their own request. Each schedule is created with a key, so
+existing schedules are left as they are, including paused ones. `heartbeat.py` and `dreaming.py`
+hold each schedule's prompt and timing; `agent.py` lists them.
 
 The heartbeat continues the person's DM. It follows the goals skill: it advances active goals
 within existing approvals, rarely offers relevant help, and otherwise replies `[quiet]`, which
