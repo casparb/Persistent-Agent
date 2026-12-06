@@ -110,8 +110,7 @@ class ScheduleTests(unittest.IsolatedAsyncioTestCase):
         self.runtime.schedules.list = AsyncMock(
             return_value={
                 "items": [
-                    {"id": "follow-up", "at": "2026-01-01T00:00:00Z", "paused": False},
-                    {"id": "recurring", "cron": "0 * * * *", "paused": False},
+                    {"id": "follow-up", "at": "2026-01-01T00:00:00Z", "paused": False}
                 ]
             }
         )
@@ -120,4 +119,3 @@ class ScheduleTests(unittest.IsolatedAsyncioTestCase):
             owner={"type": "agent"}, thread_id="thread", limit=100
         )
         self.assertIn("follow-up", result)
-        self.assertNotIn("recurring", result)

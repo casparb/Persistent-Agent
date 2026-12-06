@@ -89,7 +89,7 @@ async def list_schedules(runtime: ManagedDeepAgentRuntime) -> str:
         page = await runtime.schedules.list(
             owner={"type": "agent"}, thread_id=runtime.thread.id, limit=100
         )
-        here = [_line(s) for s in page["items"] if s.get("at")]
+        here = map(_line, page["items"])
         return "\n".join(["Their own schedules are private: ask in a DM.", *here])
     items = (await runtime.schedules.list(owner=who, limit=100))["items"]
     lines = [_line(s) for s in items]
