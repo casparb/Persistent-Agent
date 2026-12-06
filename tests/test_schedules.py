@@ -103,3 +103,21 @@ class ScheduleTests(unittest.IsolatedAsyncioTestCase):
         for kind in ["heartbeat", "dreaming", "task"]:
             self.assertIn(kind, result)
         self.assertIn("[playbook morning-brief]", result)
+
+    async def test_shared_conversation_lists_only_its_follow_ups(self):
+        self.runtime.thread.origin["raw_event"]["channel_type"] = "channel"
+        self.runtime.thread.id = "thread"
+        self.runtime.schedules.list = AsyncMock(
+            return_value={
+                "items": [
+                    {"id": "follow-up", "at": "2026-01-01T00:00:00Z", "paused": False},
+                    {"id": "recurring", "cron": "0 * * * *", "paused": False},
+                ]
+            }
+        )
+        result = await list_schedules.coroutine(self.runtime)
+        self.runtime.schedules.list.assert_awaited_once_with(
+            owner={"type": "agent"}, thread_id="thread", limit=100
+        )
+        self.assertIn("follow-up", result)
+        self.assertNotIn("recurring", result)

@@ -86,8 +86,10 @@ async def list_schedules(runtime: ManagedDeepAgentRuntime) -> str:
     """List this person's schedules, or in a shared conversation, its follow-ups."""
     who = owner(runtime)
     if who["type"] == "user" and not private(runtime):
-        page = await runtime.schedules.list(owner={"type": "agent"}, limit=100)
-        here = [_line(s) for s in page["items"] if _here(s, runtime)]
+        page = await runtime.schedules.list(
+            owner={"type": "agent"}, thread_id=runtime.thread.id, limit=100
+        )
+        here = [_line(s) for s in page["items"] if s.get("at")]
         return "\n".join(["Their own schedules are private: ask in a DM.", *here])
     items = (await runtime.schedules.list(owner=who, limit=100))["items"]
     lines = [_line(s) for s in items]
